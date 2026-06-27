@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+
+        body{
+            margin:0;
+            padding:0;
+            background:linear-gradient(135deg,#0d6efd,#20c997);
+            font-family:'Segoe UI',sans-serif;
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+        .signup-card{
+            width:100%;
+            max-width:500px;
+            background:#fff;
+            border-radius:20px;
+            box-shadow:0 10px 30px rgba(0,0,0,.25);
+            overflow:hidden;
+        }
+
+        .card-header{
+            background:linear-gradient(135deg,#0d6efd,#198754);
+            color:white;
+            text-align:center;
+            padding:25px;
+        }
+
+        .card-header h2{
+            margin:0;
+            font-weight:bold;
+        }
+
+        .card-body{
+            padding:35px;
+        }
+
+        label{
+            font-weight:600;
+            margin-bottom:8px;
+        }
+
+        input{
+            width:100%;
+            height:45px;
+            border:1px solid #ced4da;
+            border-radius:10px;
+            padding:10px;
+            margin-bottom:18px;
+        }
+
+        input:focus{
+            outline:none;
+            border-color:#0d6efd;
+            box-shadow:0 0 8px rgba(13,110,253,.3);
+        }
+
+        .btn-register{
+            width:100%;
+            height:45px;
+            border:none;
+            border-radius:10px;
+            background:#198754;
+            color:white;
+            font-size:18px;
+            font-weight:bold;
+            transition:.3s;
+        }
+
+        .btn-register:hover{
+            background:#146c43;
+        }
+
+        .login-link{
+            text-align:center;
+            margin-top:20px;
+        }
+
+        .login-link a{
+            text-decoration:none;
+            font-weight:bold;
+        }
+
+        .errorlist{
+            color:red;
+            list-style:none;
+            padding-left:0;
+            font-size:14px;
+            margin-bottom:10px;
+        }
+
+        .helptext{
+            display:block;
+            font-size:13px;
+            color:#6c757d;
+            margin-top:-10px;
+            margin-bottom:10px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="signup-card">
+
+    <div class="card-header">
+        <h2>📝 Create Account</h2>
+        <p class="mb-0">Student Management System</p>
+    </div>
+
+    <div class="card-body">
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            {% for field in form %}
+
+                <div class="mb-3">
+
+                    <label>{{ field.label }}</label>
+
+                    {{ field }}
+
+                    {% if field.help_text %}
+                        <small class="helptext">
+                            {{ field.help_text }}
+                        </small>
+                    {% endif %}
+
+                    {% for error in field.errors %}
+                        <div class="text-danger">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
+
+                </div>
+
+            {% endfor %}
+
+            <button type="submit" class="btn-register">
+                Register
+            </button>
+
+        </form>
+
+        <div class="login-link">
+            Already have an account?
+            <a href="{% url 'signin' %}">
+                Signin
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,174 @@
+{% extends "base.html" %}
+
+{% block title %}
+<title>{% if item %}Edit Item{% else %}Create Item{% endif %}</title>
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+.page-title{
+    text-align:center;
+    color:#0d6efd;
+    font-weight:bold;
+    margin:30px 0;
+}
+
+.form-card{
+    background:#fff;
+    border-radius:15px;
+    box-shadow:0 8px 20px rgba(0,0,0,.1);
+    padding:30px;
+    margin-bottom:30px;
+}
+
+.form-card label{
+    font-weight:600;
+    margin-bottom:5px;
+}
+
+.form-card input,
+.form-card textarea,
+.form-card select{
+    width:100%;
+    border-radius:10px;
+    margin-bottom:15px;
+}
+
+.table-card{
+    background:#fff;
+    border-radius:15px;
+    box-shadow:0 8px 20px rgba(0,0,0,.1);
+    overflow:hidden;
+}
+
+.table thead{
+    background:linear-gradient(135deg,#0d6efd,#198754);
+    color:white;
+}
+
+.table thead th{
+    text-align:center;
+}
+
+.table tbody td{
+    text-align:center;
+    vertical-align:middle;
+}
+
+.table tbody tr:hover{
+    background:#f8f9fa;
+}
+
+.btn-action{
+    border-radius:8px;
+    margin:2px;
+}
+
+</style>
+
+<div class="container mt-4">
+
+    <h2 class="page-title">
+        {% if item %}
+            ✏ Edit Item
+        {% else %}
+            ➕ Create Item
+        {% endif %}
+    </h2>
+
+    <div class="form-card">
+
+        <form method="post">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit" class="btn btn-success">
+                {% if item %}
+                    Update Item
+                {% else %}
+                    Create Item
+                {% endif %}
+            </button>
+
+            <a href="{% url 'item_list' %}" class="btn btn-secondary">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+
+    <div class="table-card">
+
+        <div class="table-responsive">
+
+            <table class="table table-hover mb-0">
+
+                <thead>
+
+                    <tr>
+                        <th>ID</th>
+                        <th>Title</th>
+                        <th>Description</th>
+                        <th>Created</th>
+                        <th>Updated</th>
+                        <th>Action</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for record in data %}
+
+                    <tr>
+
+                        <td>{{ record.id }}</td>
+                        <td>{{ record.title }}</td>
+                        <td>{{ record.description }}</td>
+                        <td>{{ record.created_at|date:"d-m-Y H:i" }}</td>
+                        <td>{{ record.updated_at|date:"d-m-Y H:i" }}</td>
+
+                        <td>
+
+                            <a href="{% url 'update' record.id %}"
+                               class="btn btn-warning btn-sm btn-action">
+                                Update
+                            </a>
+
+                            <a href="{% url 'delete' record.id %}"
+                               class="btn btn-danger btn-sm btn-action">
+                                Delete
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td colspan="6" class="text-center text-danger fw-bold">
+                            No Items Found
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

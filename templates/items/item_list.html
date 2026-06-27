@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}My Items{% endblock %}
+
+{% block content %}
+<h2>My Items</h2>
+<a href="{% url 'item_add' %}">Create New Item</a>
+<ul>
+    {% for item in items %}
+        <li>
+            <a href="{% url 'detail' item.pk %}">{{ item.title }}</a>
+            <a href="{% url 'item' item.pk %}">Edit</a>
+            <a href="{% url 'delete' item.pk %}">Delete</a>
+        </li>
+    {% empty %}
+        <li>No items yet.</li>
+    {% endfor %}
+</ul>
+{% endblock %}
